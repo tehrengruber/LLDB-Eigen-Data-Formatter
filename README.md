@@ -1,6 +1,6 @@
 # LLDB Eigen Data Formatter
 
-LLDB Data Formatter for dense matrices and vectors of the [Eigen](http://eigen.tuxfamily.org) library.
+LLDB Data Formatter for dense matrices, vectors, and sparse matrices of the [Eigen](http://eigen.tuxfamily.org) library.
 
 ## Example
 
@@ -21,6 +21,43 @@ Corresponding output in LLDB
   9  10  11  12;
 ]
 ```
+
+## Sparse Matrix Support
+
+The formatter also supports Eigen sparse matrices with two display formats:
+
+### Coordinate Format (default)
+```cpp
+Eigen::SparseMatrix<double> sparse(4, 4);
+sparse.insert(0, 0) = 1.0;
+sparse.insert(1, 1) = 2.0;
+sparse.insert(0, 3) = 5.0;
+sparse.makeCompressed();
+```
+
+Output in LLDB:
+```
+(lldb) print sparse
+(Eigen::SparseMatrix<double, 0, int>) $1 = rows: 4, cols: 4, nnz: 3
+[(0, 0): 1, (1, 1): 2, (0, 3): 5]
+```
+
+### Dense Format
+```
+(lldb) eigen_sparse_dense
+Eigen sparse matrices will now display in dense format
+(lldb) print sparse
+(Eigen::SparseMatrix<double, 0, int>) $2 = rows: 4, cols: 4, nnz: 3
+[ 1   0   0   5;
+  0   2   0   0;
+  0   0   0   0;
+  0   0   0   0;
+]
+```
+
+### Format Control Commands
+- `eigen_sparse_coordinate` - Switch to coordinate format: (row, col): value
+- `eigen_sparse_dense` - Switch to dense format display
 
 ## Installation
 
